@@ -1,0 +1,102 @@
+WORKORA TASK KIT
+Full Stack Development - Task 6 of 7: User Authentication & JWT
+============================================================================
+
+WHAT THIS TASK IS ABOUT
+-----------------------
+You will build Study Locker: people create an account, sign in, and keep a
+list of study goals that nobody else can see. The Node.js and Express server
+stores passwords only as bcrypt hashes, signs people in with a JSON Web
+Token in an HTTP-only cookie, and checks that token before every protected
+route. Then you will test it with Postman and put it on GitHub and online.
+
+IN THIS KIT
+-----------
+- START-HERE.txt
+    This guide. Read it first.
+- 1-study-locker-guide.pdf
+    What you will build, the API contract and the data design, step-by-step
+    help for every TODO (hashing with bcrypt, a signed token in an HTTP-only
+    cookie, sign-in, protected routes, private records, the sign-in form),
+    cookies versus localStorage, the Postman collection, testing and
+    deploying.
+- starter/
+    The project to build on: server.js (the API), public/ (the page),
+    postman/ (a Postman collection with tests), .env.example (copy it to
+    .env for your secret), read-token.js (shows what is inside a token),
+    store.js, reset-data.js (npm run reset), check-api.mjs (tests your API:
+    npm run check), requests.http (sample requests) and README.md (fill it
+    in for GitHub).
+
+HOW TO WORK THROUGH IT
+----------------------
+1.  Read 1-study-locker-guide.pdf up to "Get the starter running".
+2.  Install Node.js 22 or newer. In the starter folder run npm install, then
+    npm run dev, and open http://localhost:3000.
+3.  In server.js, build sign-up with bcrypt (TODO 1), then make your .env
+    secret and build the token cookie (TODO 2) and sign-in (TODO 3). Run npm
+    run check in a second terminal as you go.
+4.  Protect the routes (TODO 4), keep each person's goals private (TODO 5),
+    then build the sign-in form in public/app.js (TODO 6).
+5.  Run the Postman collection in postman/, then work through the test plan
+    in the guide with two accounts.
+6.  Fill in README.md and push the project to GitHub. Deploy it on Render
+    with JWT_SECRET and NODE_ENV set (the guide shows how), then run "node
+    check-api.mjs https://your-app.onrender.com".
+
+WHAT TO HAND IN
+---------------
+- Your GitHub repository link, with the Postman collection in it, and your
+  live app address (for example on Render). Put the live address at the top
+  of your README as well.
+- Make your GitHub repository public, then open both links in a private
+  (incognito) window before you submit. If GitHub shows "404" or the app
+  asks you to sign in, the reviewer cannot open it either.
+
+QUICK CHECK BEFORE YOU SUBMIT
+-----------------------------
+[ ] npm run check passes every check against your live address.
+[ ] Passwords are saved only as bcrypt hashes, never as text.
+[ ] The token cookie is HttpOnly, and Secure on the live app.
+[ ] A second account cannot see or change the first account's goals.
+[ ] .env is not on GitHub, and JWT_SECRET is set in Render.
+[ ] The Postman collection is in the repository and its tests pass.
+
+TRUSTED PLACES TO LOOK THINGS UP
+--------------------------------
+- OWASP: Password Storage Cheat Sheet
+    https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
+    Why passwords are stored with a slow hash such as bcrypt, and how to
+    choose its cost.
+- JWT.io: introduction to JSON Web Tokens
+    https://jwt.io/introduction
+    The three parts of a token, and when tokens are the right tool.
+- MDN: Using HTTP cookies
+    https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies
+    HttpOnly, Secure, SameSite and Max-Age, with examples.
+- OWASP API Security: broken object level authorization
+    https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/
+    The top API security risk: checking who owns each record, as in TODO 5.
+- Postman Docs: run a collection
+    https://learning.postman.com/docs/collections/running-collections/intro-to-collection-runs/
+    Running every request of a collection in order, with its tests.
+- Render: deploy a Node Express app
+    https://render.com/docs/deploy-node-express-app
+    The official steps for putting an Express server online with Render.
+
+PLEASE NOTE
+-----------
+- The starter needs Node.js 22 or newer, and the internet once for npm
+  install. On Windows, run the commands in the VS Code terminal or
+  PowerShell.
+- Files the app writes are wiped when a free server restarts or you deploy
+  again, so accounts and goals made on the live app can disappear: sign up
+  again after that. That is expected for this task; the guide shows the
+  tables a real database would use.
+- Test with made-up emails such as name@example.com and a practice password.
+  Never type a password you use anywhere else into an app you are building.
+
+----------------------------------------------------------------------------
+Workora made these files for internship practice. The people, patients,
+companies and events in them are made up. You may keep your finished work in
+your portfolio.
